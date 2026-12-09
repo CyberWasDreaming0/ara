@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Ara</title>
+  <meta name="description" content="What data Ara, the AI Discord bot, collects and how it is used.">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb a"></div><div class="orb b"></div></div>
+  <header class="nav"><div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Ara</a>
+    <nav class="nav-links"><a class="btn btn-primary btn-sm" data-invite href="#">Add to Discord</a></nav>
+  </div></header>
+
+  <main class="wrap legal">
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated: December 8, 2026</div>
+
+    <p>This policy explains what information Ara ("Ara", "we", "us"), a Discord bot, handles when it is added to a Discord server, and why. By adding or using Ara you agree to this policy.</p>
+
+    <h2>1. What Ara collects</h2>
+    <ul>
+      <li><b>Requests you send to Ara.</b> When staff @mention Ara or use <code>/ai</code>, we process the text of that request, the requester's Discord user ID, name and permissions, and the server and channel it was sent in. Images attached to a request are used only for that request (for example as a logo).</li>
+      <li><b>Server structure.</b> To understand and change your server, Ara reads channel, category and role names, settings and permissions. It saves snapshots of this structure so that changes can be undone and backups restored.</li>
+      <li><b>Feature settings.</b> Settings you choose (welcome messages, ticket, logging, verification, scheduled posts, brand kit and similar) and your uploaded brand logo.</li>
+      <li><b>Feature records.</b> Ticket records (who opened a ticket, its status and topic), temporary voice rooms, scheduled messages, anti-nuke incident summaries, per-server usage counts and 👍/👎 feedback on replies.</li>
+      <li><b>Request logs.</b> A technical log of each request: what was asked, which actions ran, their results and timings. We use it to fix bugs and improve Ara.</li>
+    </ul>
+    <p>Ara does <b>not</b> send ordinary chat messages to the AI. Only messages that mention Ara or use its commands are processed by the AI.</p>
+
+    <h2>2. Features that run inside your server</h2>
+    <p>If your staff turn them on, some features handle more data, but only inside your server:</p>
+    <ul>
+      <li><b>Logging</b> posts edited and deleted message content, joins, leaves, bans and role or channel changes to a log channel <i>you</i> choose. Ara does not keep its own copy of these messages.</li>
+      <li><b>Welcome cards</b> fetch a new member's avatar and name to draw the card.</li>
+      <li><b>Tickets</b> create a transcript of a ticket when it closes and send it to your chosen log channel and to the person who opened it.</li>
+      <li><b>Anti-nuke</b> reads your server's audit log to detect destructive activity.</li>
+    </ul>
+
+    <h2>3. How we use it</h2>
+    <p>Only to operate Ara: to carry out requests, run the features you enable, keep servers safe, undo changes, prevent abuse (for example rate limits) and improve the quality of Ara's answers. We do not sell your data or use it for advertising.</p>
+
+    <h2>4. Third parties</h2>
+    <ul>
+      <li><b>Discord</b>: Ara runs on Discord's platform; Discord's own privacy policy applies to your use of Discord.</li>
+      <li><b>Google (Gemini API)</b>: the text of requests sent to Ara, plus a summary of your server's structure (channel and role names), is sent to Google's Gemini API to work out what to do. Google processes this under its own terms. <span class="todo">Check your Gemini plan: on Google's free tier, Google may use API data to improve its products. On a paid plan it does not.</span></li>
+    </ul>
+
+    <h2>5. How long we keep it</h2>
+    <ul>
+      <li>Undo snapshots: the 20 most recent per server. Named backups: the 25 most recent per server.</li>
+      <li>Settings and feature records: while Ara is in your server, or until you ask us to delete them.</li>
+      <li>Request logs: as long as needed to debug and improve Ara. <span class="todo">Set a retention period, e.g. 30 days.</span></li>
+    </ul>
+
+    <h2>6. Your choices</h2>
+    <p>Server staff can turn any feature off at any time by asking Ara. Removing Ara from your server stops all processing for that server. To have your server's or your own data deleted, contact us (below) with your server or user ID.</p>
+
+    <h2>7. Children</h2>
+    <p>Ara is meant for Discord users who meet Discord's minimum age requirements (13+, or older where local law requires).</p>
+
+    <h2>8. Changes</h2>
+    <p>We may update this policy. Material changes will be announced on this page with a new "last updated" date.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions or deletion requests: <span class="todo">your contact email</span> or our <a data-support href="#">support server</a>.</p>
+  </main>
+
+  <footer><div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="">Ara</a>
+    <nav><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+    <span>© 2026 Ara. Not affiliated with Discord.</span>
+  </div></footer>
+  <script src="site.js"></script>
+</body>
+</html>
