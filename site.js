@@ -5,7 +5,7 @@ const SUPPORT_URL = ""; // e.g. "https://discord.gg/yourcode". Leave empty to hi
 
 document.querySelectorAll("[data-invite]").forEach(a => { a.href = INVITE_URL; a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll("[data-support]").forEach(a => {
-  if (SUPPORT_URL) { a.href = SUPPORT_URL; a.target = "_blank"; a.rel = "noopener"; } else a.remove();
+  if (SUPPORT_URL) { a.href = SUPPORT_URL; a.target = "_blank"; a.rel = "noopener"; } else (a.closest("[data-support-wrap]") || a).remove();
 });
 document.getElementById("year") && (document.getElementById("year").textContent = new Date().getFullYear());
 
