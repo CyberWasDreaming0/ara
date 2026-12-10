@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARA // Run your Discord server by just saying it</title>
+  <meta name="description" content="Ara is an AI Discord bot that sets up and manages your server from plain language: channels, roles, onboarding, tickets, welcome cards, anti-nuke, backups and one-click undo.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#5BFF8F">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ARA // Run your Discord server by just saying it">
+  <meta property="og:description" content="Channels, roles, tickets, welcome cards, anti-nuke, backups & undo. No commands to learn.">
+  <meta property="og:image" content="https://cyberwasdreaming0.github.io/ara/brutal/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ARA // Run your Discord server by just saying it">
+  <meta name="twitter:description" content="An AI Discord bot that sets up and protects your server from plain language.">
+  <meta name="twitter:image" content="https://cyberwasdreaming0.github.io/ara/brutal/assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- shared SVG defs: rough ink edge filter + reusable marks -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><path d="M0-1C.08-.22.22-.08 1 0 .22.08.08.22 0 1-.08.22-.22.08-1 0-.22-.08-.08-.22 0-1Z" fill="currentColor"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100"><path d="M20 82 50 16 80 82" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 46c1 6 3 9 9 11-6 1-8 4-9 11-1-7-3-10-9-11 6-2 8-5 9-11Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <div class="strip" aria-hidden="true">
+    <span>[ARA // AI SERVER OPERATOR]</span>
+    <span class="hide-sm">EARLY ACCESS — FREE WHILE IN BETA</span>
+    <span>V1.0 // <span id="clock">00:00</span></span>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Ara home"><svg><use href="#mark"/></svg><span>ARA</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="hide-sm" href="#features">[Features]</a>
+        <a class="hide-sm" href="#safety">[Safety]</a>
+        <a class="hide-sm" href="#how">[How]</a>
+        <a class="hide-sm" href="#faq">[FAQ]</a>
+        <a class="btn btn-sm" data-invite href="#">Add to Discord <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <span class="mono">ONE BOT // 12 SYSTEMS // ZERO COMMANDS</span>
+          <span class="mono hide-sm">[INDEX 00 — LANDING]</span>
+        </div>
+        <hr class="rule thick">
+
+        <h1 class="hero-title">
+          <span class="mega rough" aria-label="Ara"><span class="ch">A</span><span class="ch">R</span><span class="ch">A</span></span>
+          <span class="tagline">Run your Discord server <em>by just saying it.</em></span>
+        </h1>
+
+        <div class="hero-grid">
+          <!-- Live demo -->
+          <div class="frame demo" aria-label="Example conversation with Ara in Discord">
+            <div class="frame-bar">
+              <span>#<b id="demo-chan">staff-chat</b></span>
+              <span class="mono">LIVE FEED</span>
+              <span class="sq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="demo-body" id="demo"></div>
+            <div class="demo-typing" id="typing" aria-hidden="true"></div>
+            <div class="demo-input"><span class="caret" aria-hidden="true">&gt;</span><span id="demo-input">Message #staff-chat</span></div>
+          </div>
+
+          <!-- Poster column -->
+          <div class="hero-side">
+            <div class="obj-row">
+              <div class="obj obj-globe" aria-hidden="true"><svg id="globe" viewBox="-120 -70 240 140"></svg></div>
+              <div class="obj obj-stars" aria-hidden="true">
+                <svg class="s1"><use href="#star"/></svg>
+                <svg class="s2"><use href="#star"/></svg>
+                <svg class="s3"><use href="#star"/></svg>
+              </div>
+            </div>
+            <div class="obj obj-well" aria-hidden="true"><svg id="well" viewBox="-160 -90 320 180"></svg></div>
+            <p class="lead">Ara is an AI that builds, styles and protects your server from plain language. No commands to memorise, no dashboards. Just @mention it.</p>
+            <div class="cta-row">
+              <a class="btn btn-lg" data-invite href="#">
+                <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+                Add Ara to Discord
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#features">See the catalogue ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <span class="mono">[INPUT: PLAIN LANGUAGE // OUTPUT: A SORTED SERVER]</span>
+          <span class="mono">[RESPECTS PERMISSIONS // ONE-CLICK UNDO]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAPE ================= -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape-b"><div class="tape-track" data-dir="1" id="tapeB"></div></div>
+      <div class="tape tape-a"><div class="tape-track" data-dir="-1" id="tapeA"></div></div>
+    </div>
+
+    <!-- ================= FEATURES ================= -->
+    <section id="features" class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="mono label">[SECTION 01 // CAPABILITIES]<span>12 ITEMS</span></div>
+          <h2 class="big rough">One bot<br>instead of ten.</h2>
+          <p class="sec-sub">Setup, moderation, security and design. Ara knows how great servers are built and does it the right way.</p>
+        </div>
+
+        <div class="cat">
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.01</span><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div>
+            <h3>Server setup</h3>
+            <p>Categories, channels, private staff areas and read-only announcements, laid out the way good servers are.</p>
+            <code class="eg">"make a gaming server with clips &amp; voice"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.02</span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <h3>Roles &amp; self-roles</h3>
+            <p>Button panels for colours, pronouns and games. Colour roles land on top, and mod powers can't be self-assigned.</p>
+            <code class="eg">"self-roles for colours and pronouns"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.03</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Anti-nuke</h3>
+            <p>Watches the audit log. If someone mass-deletes channels or hands out admin, Ara strips their roles and alerts you instantly.</p>
+            <code class="eg">"turn on anti-nuke"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.04</span><svg class="ic" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg></div>
+            <h3>Backups &amp; undo</h3>
+            <p>Named backups of your whole structure, and "undo that" rolls back only what Ara just changed.</p>
+            <code class="eg">"backup the server" · "undo that"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.05</span><svg class="ic" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v3h20v-3a3 3 0 0 1 0-6V6H2z"/><path d="M13 6v12"/></svg></div>
+            <h3>Support tickets</h3>
+            <p>A ticket panel with topic buttons, private channels, claim &amp; close, and transcripts sent to staff.</p>
+            <code class="eg">"set up tickets in #support"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.06</span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg></div>
+            <h3>Welcome cards</h3>
+            <p>Welcome images with each member's avatar, drawn in your brand colours, plus auto-roles and DMs.</p>
+            <code class="eg">"welcome cards in #welcome"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.07</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.4 7.5 20 9 13.6 4 10l6.1-1.2z"/></svg></div>
+            <h3>Designed posts &amp; banners</h3>
+            <p>Announcements, rules and channel headers in modern card layouts, with banners drawn in your brand style.</p>
+            <code class="eg">"post a nice rules message"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.08</span><svg class="ic" viewBox="0 0 24 24"><path d="M9 11V7a3 3 0 0 1 6 0v4"/><rect x="5" y="11" width="14" height="10"/></svg></div>
+            <h3>AutoMod &amp; verification</h3>
+            <p>Discord's built-in AutoMod set up sensibly, plus a button or captcha gate that keeps raiders out.</p>
+            <code class="eg">"block invite links and slurs"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.09</span><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+            <h3>Health check</h3>
+            <p>"Rate my server" gives a 0–100 score across security, structure, roles and design, with fixes Ara can apply.</p>
+            <code class="eg">"rate my server"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.10</span><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6v20h14V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>Server logs</h3>
+            <p>Edits, deletes, joins, bans and role changes, with who did it, grouped so bursts don't flood your channel.</p>
+            <code class="eg">"log everything to a private channel"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.11</span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Scheduled posts</h3>
+            <p>One-off or repeating announcements in your timezone. "Every Friday at 6pm" just works.</p>
+            <code class="eg">"game night reminder every friday 6pm"</code>
+          </article>
+          <article class="cell reveal">
+            <div class="cell-top"><span class="no">NO.12</span><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div>
+            <h3>Join-to-create voice</h3>
+            <p>Members join a hub and get their own room, which disappears when empty. No clutter.</p>
+            <code class="eg">"set up temp voice rooms"</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATEMENT / COMPARE ================= -->
+    <section class="sec statement" id="why">
+      <div class="slide-text" aria-hidden="true"><div class="slide-inner" data-slide="-1">STOP LEARNING BOT COMMANDS <svg><use href="#star"/></svg> STOP LEARNING BOT COMMANDS <svg><use href="#star"/></svg></div></div>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="mono label">[SECTION 02 // WHY ARA]<span>A / B</span></div>
+          <h2 class="big rough">Stop learning<br>bot commands.</h2>
+          <p class="sec-sub">Traditional bots make you memorise syntax and click through dashboards. Ara understands what you mean.</p>
+        </div>
+        <div class="compare">
+          <div class="cmp cmp-old reveal">
+            <div class="cmp-head"><span>[A] OTHER BOTS</span><span>4 COMMANDS · 2 DASHBOARDS</span></div>
+            <pre><code>/channel create name:clips type:text
+/perms set channel:#clips role:@everyone
+    send_messages:false
+/rolemenu create … /rolemenu add …
+/automod rule add keyword …</code></pre>
+            <span class="stamp stamp-red">Obsolete</span>
+          </div>
+          <div class="cmp cmp-new reveal">
+            <div class="cmp-head"><span>[B] ARA</span><span>1 SENTENCE</span></div>
+            <pre><code><b>@Ara</b> add a read-only #clips channel,
+a colour role menu, and block
+invite links. Make it look nice.</code></pre>
+            <span class="stamp">Just say it</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats" aria-label="Ara at a glance">
+      <div class="wrap stats-in">
+        <div class="stat reveal"><b data-count="12">12</b><span>systems built in</span></div>
+        <div class="stat reveal"><b data-count="0">0</b><span>commands to memorise</span></div>
+        <div class="stat reveal"><b data-count="30" data-suffix="s">30s</b><span>to set up</span></div>
+        <div class="stat reveal"><b data-count="1">1</b><span>click to undo</span></div>
+      </div>
+    </section>
+
+    <!-- ================= SAFETY (dark) ================= -->
+    <section id="safety" class="sec dark">
+      <div class="obj obj-wave" aria-hidden="true"><svg id="wave" viewBox="-200 -70 400 140" preserveAspectRatio="xMidYMid slice"></svg></div>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="mono label">[SECTION 03 // SAFE BY DESIGN]<span>4 RULES</span></div>
+          <h2 class="big rough">Powerful.<br>Never reckless.</h2>
+          <p class="sec-sub">An AI with admin powers needs guardrails. Ara's are built into the code, so they hold even when the AI gets something wrong.</p>
+        </div>
+
+        <div class="safety-grid">
+          <ol class="rules">
+            <li class="reveal"><span class="rn">R/01</span><div><b>It only does what you could do</b><p>Every action checks your own permissions and role position. Mods can't use Ara to ban admins.</p></div></li>
+            <li class="reveal"><span class="rn">R/02</span><div><b>Asks before anything destructive</b><p>Bans, kicks and deletes need a button click. Big jobs show the full plan first.</p></div></li>
+            <li class="reveal"><span class="rn">R/03</span><div><b>Safe defaults, always</b><p>@everyone never gets dangerous permissions, and announcement and rules channels start read-only.</p></div></li>
+            <li class="reveal"><span class="rn">R/04</span><div><b>Every action is in your audit log</b><p>Tagged "Requested by &lt;you&gt; via AI", so you always know who asked for what.</p></div></li>
+          </ol>
+
+          <div class="receipt reveal" id="receipt" aria-label="Example security audit">
+            <div class="rc-head">
+              <svg aria-hidden="true"><use href="#mark"/></svg>
+              <div><b>SECURITY AUDIT</b><span>What Ara checks when you ask<br>"is my server secure?"</span></div>
+            </div>
+            <div class="rc-sep"></div>
+            <div class="rc-row"><span>@everyone can mention everyone</span><span class="tag tag-red">Critical · fixed</span></div>
+            <div class="rc-row"><span>#announcements open to posting</span><span class="tag tag-red">High · fixed</span></div>
+            <div class="rc-row"><span>3 roles with Administrator</span><span class="tag tag-line">Review</span></div>
+            <div class="rc-row"><span>Verification level</span><span class="tag">Medium ✓</span></div>
+            <div class="rc-row"><span>Anti-nuke watchdog</span><span class="tag">On ✓</span></div>
+            <div class="rc-row"><span>Backup taken</span><span class="tag">2 min ago ✓</span></div>
+            <div class="rc-sep"></div>
+            <div class="rc-foot"><span>STATUS</span><span>PROTECTED</span></div>
+            <div class="barcode" aria-hidden="true"></div>
+            <span class="stamp stamp-big">Secured</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW (sticky stack) ================= -->
+    <section id="how" class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="mono label">[SECTION 04 // PROCEDURE]<span>3 STEPS</span></div>
+          <h2 class="big rough">Three steps.<br>No manual.</h2>
+        </div>
+        <div class="stack">
+          <div class="step s-acid" style="--i:0">
+            <span class="step-no">01</span>
+            <div class="step-body"><h3>Add Ara</h3><p>Click "Add to Discord" and pick your server. Then drag Ara's role near the top so it can manage what's below it.</p></div>
+            <span class="mono step-tag">[ETA: 30 SEC]</span>
+          </div>
+          <div class="step s-bone" style="--i:1">
+            <span class="step-no">02</span>
+            <div class="step-body"><h3>Just ask</h3><p>@mention Ara or use <code>/ai</code>, in any words, with typos and mixed languages too. "make it look nice" is a valid request.</p></div>
+            <span class="mono step-tag">[ANY LANGUAGE]</span>
+          </div>
+          <div class="step s-ink" style="--i:2">
+            <span class="step-no">03</span>
+            <div class="step-body"><h3>Review &amp; relax</h3><p>Ara shows what it did, asks before risky steps, and anything can be undone. Rate it 👍 or 👎 to help it improve.</p></div>
+            <span class="mono step-tag">[UNDO ANYTIME]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="sec faq-sec">
+      <div class="wrap faq-grid">
+        <div class="sec-head reveal">
+          <div class="mono label">[SECTION 05 // FAQ]<span>6 Q</span></div>
+          <h2 class="big rough">Questions,<br>answered.</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary><span class="q">Q1</span>Is Ara free?<i aria-hidden="true"></i></summary><p>Yes, Ara is free during early access. There's a daily request limit per server to keep things fast for everyone.</p></details>
+          <details class="reveal"><summary><span class="q">Q2</span>Who can use it in my server?<i aria-hidden="true"></i></summary><p>Only staff: people with a moderation or management permission. Each action also checks that the person asking is allowed to do it themselves.</p></details>
+          <details class="reveal"><summary><span class="q">Q3</span>Why does it ask for Administrator?<i aria-hidden="true"></i></summary><p>Setting up channels, roles, onboarding, AutoMod and the anti-nuke watchdog touches almost every part of a server. Ara still only acts when staff ask, checks the asker's own permissions, and logs everything to your audit log.</p></details>
+          <details class="reveal"><summary><span class="q">Q4</span>What if it gets something wrong?<i aria-hidden="true"></i></summary><p>Say "undo that". Ara saves a snapshot before every change and rolls back just what it did: channels, roles, permissions, role grants, bans and posts. You can also take named backups any time.</p></details>
+          <details class="reveal"><summary><span class="q">Q5</span>Does Ara read all my messages?<i aria-hidden="true"></i></summary><p>No. The AI only sees messages that @mention Ara or use <code>/ai</code>. Optional features like logging or welcome cards run as normal bot code and never send your chat to the AI. See the <a href="../privacy.html">privacy policy</a>.</p></details>
+          <details class="reveal"><summary><span class="q">Q6</span>Which languages does it understand?<i aria-hidden="true"></i></summary><p>Write however you talk: English, Hindi, Hinglish and many more, typos included.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final">
+      <div class="wrap final-in">
+        <div class="obj obj-galaxy" aria-hidden="true"><svg id="galaxy" viewBox="-110 -110 220 220"></svg></div>
+        <div class="final-copy reveal">
+          <div class="mono label">[END OF CATALOGUE]<span>ADD TO SERVER</span></div>
+          <h2 class="huge rough">Your server, sorted in a sentence.</h2>
+          <p>Add Ara and tell it what you want. It handles the rest, safely.</p>
+          <div class="cta-row">
+            <a class="btn btn-lg btn-ink" data-invite href="#">Add Ara to Discord ↗</a>
+            <a class="btn btn-ghost btn-lg" data-support href="#">Join the support server</a>
+          </div>
+        </div>
+        <svg class="fs fs1" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="fs fs2" aria-hidden="true"><use href="#star"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-row">
+        <a class="brand" href="#top"><svg><use href="#mark"/></svg><span>ARA</span></a>
+        <nav aria-label="Footer">
+          <a href="#features">[Features]</a>
+          <a href="#faq">[FAQ]</a>
+          <a href="../terms.html">[Terms]</a>
+          <a href="../privacy.html">[Privacy]</a>
+          <a data-support href="#">[Support]</a>
+        </nav>
+      </div>
+      <div class="foot-mega" aria-hidden="true">ARA</div>
+      <div class="foot-row small mono">
+        <span>© <span id="year">2026</span> ARA. NOT AFFILIATED WITH DISCORD.</span>
+        <span>[BRUTALIST EDITION]</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
