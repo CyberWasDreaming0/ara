@@ -1,5 +1,5 @@
 // ---- Edit these two links before launch -------------------------------------------------------
-const INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1582043991484932279&permissions=8866461766385655&scope=bot+applications.commands";
+const INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1582043991484932279&permissions=8&scope=bot+applications.commands";
 const SUPPORT_URL = ""; // e.g. "https://discord.gg/yourcode". Leave empty to hide the support buttons.
 // ------------------------------------------------------------------------------------------------
 
