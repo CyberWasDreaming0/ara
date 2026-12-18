@@ -2,7 +2,6 @@
   "rewrites": [
     { "source": "/ara", "destination": "/" },
     { "source": "/ara/", "destination": "/" },
-    { "source": "/ara/:dir((?!_next)[^.]+?)/?", "destination": "/:dir/index.html" },
     { "source": "/ara/:path*", "destination": "/:path*" }
   ]
 }
