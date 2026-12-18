@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,58374,a=>{a.q("/ara/_next/static/media/ara-logo.3x4jue-_h0es6.png")}]);
