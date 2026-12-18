@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/ara", "destination": "/" },
+    { "source": "/ara/:path*", "destination": "/:path*" }
+  ]
+}
