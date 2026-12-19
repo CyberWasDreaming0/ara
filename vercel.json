@@ -8,7 +8,7 @@
     { "source": "/ara/:path*", "destination": "/:path*" }
   ],
   "headers": [
-    { "source": "/v1/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/ara/v1/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/v1/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/ara/v1/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }
