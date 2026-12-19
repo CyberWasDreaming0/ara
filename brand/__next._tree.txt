@@ -1,8 +1,8 @@
-:HL["/ara/_next/static/chunks/2rfoctc6u5n9i.css","style"]
+:HL["/ara/_next/static/chunks/1jqm5y7gquihg.css","style"]
 :HL["/ara/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/7226b177135961b4-s.p.3mjzw95c0-_52.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/ara-logo.3x4jue-_h0es6.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"brand","h":96,"c":"$Q2"}]]
-0:{"b":"V4ZcpiXDFY0BLuotv_53A","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nlRBq3jeGtwG7j-llAR52","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
