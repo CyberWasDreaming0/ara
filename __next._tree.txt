@@ -4,4 +4,4 @@
 :HL["/ara/_next/static/media/7226b177135961b4-s.p.3mjzw95c0-_52.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/ara-logo.3x4jue-_h0es6.png","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"VTZRXSl7d6sOHT4Xe0uz0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"V4ZcpiXDFY0BLuotv_53A","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
