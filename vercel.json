@@ -1,7 +1,14 @@
 {
+  "redirects": [
+    { "source": "/ara/brand/", "destination": "/brand/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/ara", "destination": "/" },
     { "source": "/ara/", "destination": "/" },
     { "source": "/ara/:path*", "destination": "/:path*" }
+  ],
+  "headers": [
+    { "source": "/v1/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/ara/v1/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }
