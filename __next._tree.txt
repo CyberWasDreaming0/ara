@@ -5,4 +5,4 @@
 :HL["/ara/_next/static/media/ara-logo.3x4jue-_h0es6.png","image"]
 :HL["https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369678&theme=light&t=1797924922338","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"LaXvdopQEyeCkWvLp1Qvl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"VcjT0PlsGmgM4XARR_l5Y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
