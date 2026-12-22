@@ -1,7 +1,8 @@
-:HL["/ara/_next/static/chunks/278q0orbtfaqa.css","style"]
+:HL["/ara/_next/static/chunks/2pdn196-s3xp7.css","style"]
 :HL["/ara/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/7226b177135961b4-s.p.3mjzw95c0-_52.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/ara/_next/static/media/ara-logo.3x4jue-_h0es6.png","image"]
+:HL["https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369678&theme=light&t=1797924922338","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Ki3nBavrzgjkNqZZbaqTa","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"LaXvdopQEyeCkWvLp1Qvl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
