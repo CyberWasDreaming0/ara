@@ -18,7 +18,7 @@
 
   <main class="wrap legal">
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: December 19, 2026</div>
+    <div class="updated">Last updated: December 25, 2026</div>
 
     <p>This policy explains what information Ara ("Ara", "we", "us"), a Discord bot, handles when it is added to a Discord server, and why. By adding or using Ara you agree to this policy.</p>
 
@@ -31,15 +31,19 @@
       <li><b>Request logs.</b> A technical log of each request: what was asked, which actions ran, their results and timings. We use it to fix bugs and improve Ara.</li>
       <li><b>Feedback you send.</b> When you use <code>/feedback</code> or explain a 👎, we receive your message, your Discord user ID and name, the server it came from (name, ID and member count) and, for a 👎, the ID of that request. It is posted to a private channel only the developer can see, and we contact you about it only if you said we may.</li>
     </ul>
+    <p>Ara also keeps <b>activity totals</b> for every server, so staff can ask how the server is growing: how many people joined and left, and how many messages were sent in each channel, per hour. These are only numbers. They contain no message text and don't say who joined, left or wrote.</p>
     <p>Ara does <b>not</b> send ordinary chat messages to the AI. Only messages that mention Ara or use its commands are processed by the AI.</p>
 
     <h2>2. Features that run inside your server</h2>
-    <p>If your staff turn them on, some features handle more data, but only inside your server:</p>
+    <p>If your staff turn them on or use them, some features handle more data, but only for your server:</p>
     <ul>
       <li><b>Logging</b> posts edited and deleted message content, joins, leaves, bans and role or channel changes to a log channel <i>you</i> choose. Ara does not keep its own copy of these messages.</li>
       <li><b>Welcome cards</b> fetch a new member's avatar and name to draw the card.</li>
       <li><b>Tickets</b> create a transcript of a ticket when it closes and send it to your chosen log channel and to the person who opened it.</li>
       <li><b>Anti-nuke</b> reads your server's audit log to detect destructive activity.</li>
+      <li><b>Anti-raid</b> checks how old the accounts of new members are. When it detects a raid, it saves the user IDs of the accounts it acted on, so a false alarm can be undone.</li>
+      <li><b>Warnings</b> save the warned member's user ID and name, the reason, the date and who gave the warning. The record stays if the member leaves.</li>
+      <li><b>Invite tracking</b> saves who joined and when, which invite they used and who created it, and when they left.</li>
     </ul>
 
     <h2>3. How we use it</h2>
@@ -56,12 +60,14 @@
     <ul>
       <li>Undo snapshots: the 20 most recent per server. Named backups: the 25 most recent per server.</li>
       <li>Settings and feature records: while Ara is in your server, or until you ask us to delete them.</li>
+      <li>Warnings: until your staff remove them or you ask us to delete them. Invite records: until you ask us to delete them.</li>
+      <li>Anti-raid records: the 20 most recent raids per server. Activity totals: about 200 days.</li>
       <li>Request logs: deleted automatically after 30 days. We may keep anonymous totals (such as how many requests were made) for longer.</li>
       <li>Feedback messages: deleted automatically from Ara's database after 1 year. Copies in the developer's private Discord channel are deleted when you ask.</li>
     </ul>
 
     <h2>6. Your choices</h2>
-    <p>Server staff can turn any feature off at any time by asking Ara. Removing Ara from your server stops all processing for that server. To have your server's or your own data deleted, contact us (below) with your server or user ID.</p>
+    <p>Server staff can turn any of the features above off at any time by asking Ara. The activity totals are always counted, because they contain no personal data. Removing Ara from your server stops all processing for that server. To have your server's or your own data deleted, contact us (below) with your server or user ID.</p>
 
     <h2>7. Children</h2>
     <p>Ara is meant for Discord users who meet Discord's minimum age requirements (13+, or older where local law requires).</p>
