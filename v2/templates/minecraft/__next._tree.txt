@@ -1,0 +1,8 @@
+:HL["/ara/v2/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ara/v2/_next/static/media/7226b177135961b4-s.p.3mjzw95c0-_52.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ara/v2/_next/static/media/e09a3b91bd741a49-s.p.1lywp3x9jvm8e.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/ara/v2/_next/static/media/ara-logo.06pwbh58n6d8f.webp","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"minecraft","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"templates","h":262208,"c":"$Q2"}]]
+0:{"b":"6YOpIiuYfLCYg8DxenDKM","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
